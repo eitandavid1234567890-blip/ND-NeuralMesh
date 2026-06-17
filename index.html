@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ND NeuralMesh</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+    font-size:48px;
+    font-weight:bold;
+    margin-top:20px;
+    background:linear-gradient(90deg,#60a5fa,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+#chat{
+    height:600px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:20px;
+    overflow-y:auto;
+    box-shadow:0 0 40px rgba(0,0,0,0.35);
+}
+
+.user{
+    display:flex;
+    justify-content:flex-start;
+    margin:15px 0;
+}
+
+.bot{
+    display:flex;
+    justify-content:flex-end;
+    margin:15px 0;
+}
+
+.message{
+    max-width:75%;
+    padding:14px 18px;
+    border-radius:20px;
+    line-height:1.6;
+}
+
+.user .message{
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+}
+
+.bot .message{
+    background:#1e293b;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    border-radius:15px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:15px 25px;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        ND NeuralMesh
+    </div>
+
+    <p class="subtitle">
+        AI Product Engineer
+    </p>
+
+    <div id="chat"></div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="כתוב כאן...">
+
+        <button onclick="sendMessage()">
+            🚀 שלח
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+    "מה תרצה ליצור?",
+    "מה האורך במ״מ?",
+    "מה הרוחב במ״מ?",
+    "מה הגובה במ״מ?",
+    "האם הפינות מעוגלות?",
+    "מה רדיוס הפינות?",
+    "כמה ברגים?",
+    "מה קוטר הברגים?",
+    "האם להוסיף וו לכבל?",
+    "האם המוצר יהיה בבית, בחוץ או ברכב?",
+    "אילו חומרים יש לך?"
+];
+
+let currentQuestion = 0;
+let answers = [];
+
+const chat = document.getElementById("chat");
+
+function addBotMessage(text){
+
+    chat.innerHTML += `
+        <div class="bot">
+            <div class="message">
+                🤖 ${text}
+            </div>
+        </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function addUserMessage(text){
+
+    chat.innerHTML += `
+        <div class="user">
+            <div class="message">
+                👤 ${text}
+            </div>
+        </div>
+    `;
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage(){
+
+    const input =
+        document.getElementById("userInput");
+
+    const text =
+        input.value.trim();
+
+    if(text === "") return;
+
+    addUserMessage(text);
+
+    answers.push(text);
+
+    currentQuestion++;
+
+    if(currentQuestion < questions.length){
+
+        addBotMessage(
+            questions[currentQuestion]
+        );
+
+    }else{
+
+        showSummary();
+    }
+
+    input.value = "";
+}
+
+function showSummary(){
+
+    let summary =
+        "<h3>📋 סיכום המוצר</h3>";
+
+    for(let i=0;i<questions.length;i++){
+
+        summary +=
+        "<b>" +
+        questions[i] +
+        "</b><br>" +
+        answers[i] +
+        "<br><br>";
+    }
+
+    addBotMessage(summary);
+}
+
+document
+.getElementById("userInput")
+.addEventListener("keydown", function(event){
+
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+
+});
+
+addBotMessage("שלום! אני ND NeuralMesh 🚀");
+addBotMessage("אני מהנדס מוצר מבוסס AI.");
+addBotMessage(questions[0]);
+
+</script>
+
+</body>
+</html>
